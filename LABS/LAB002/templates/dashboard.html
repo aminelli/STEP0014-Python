@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dashboard interattiva per confrontare i modelli di classificazione sul dataset Wine.">
+  <title>Wine Lab · Valutazione modelli</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1b263b;
+      --muted: #64748b;
+      --line: #e6eaf0;
+      --paper: #ffffff;
+      --canvas: #f5f7fb;
+      --accent: #6b4eff;
+      --accent-dark: #4b35c8;
+      --teal: #0f9b8e;
+      --gold: #f5b940;
+      --shadow: 0 16px 42px rgba(34, 49, 77, .07);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 15px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; }
+    .page { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      background: radial-gradient(ellipse at 82% 10%, rgba(134, 116, 255, .28), transparent 35%),
+                  linear-gradient(120deg, #201b50, #392d86 62%, #5747b8);
+      color: white;
+      padding: 34px 0 56px;
+    }
+    .topline { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 750; letter-spacing: .02em; }
+    .brand-mark {
+      display: grid; width: 36px; height: 36px; place-items: center; border-radius: 12px;
+      color: #271f68; background: #d7d0ff; font-weight: 900;
+    }
+    .dataset-pill { border: 1px solid rgba(255,255,255,.25); border-radius: 99px; padding: 7px 12px; color: #e8e4ff; font-size: 12px; }
+    .hero { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-top: 40px; }
+    .eyebrow { color: #c7beff; text-transform: uppercase; letter-spacing: .14em; font-size: 11px; font-weight: 750; }
+    h1 { margin: 9px 0 8px; max-width: 700px; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; letter-spacing: -.035em; }
+    .hero p { color: #dedbfa; margin: 0; max-width: 650px; }
+    .hero-stat { min-width: 170px; padding: 18px 22px; background: rgba(255,255,255,.11); border: 1px solid rgba(255,255,255,.16); border-radius: 18px; }
+    .hero-stat strong { display: block; font-size: 26px; letter-spacing: -.04em; }
+    .hero-stat span { color: #dedbfa; font-size: 12px; }
+    main { padding: 0 0 55px; margin-top: -22px; }
+    .card { background: var(--paper); border: 1px solid rgba(220,226,236,.8); border-radius: 18px; box-shadow: var(--shadow); }
+    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .summary-card { padding: 20px 22px; }
+    .summary-label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; font-weight: 650; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .summary-value { margin-top: 9px; font-size: 29px; font-weight: 780; letter-spacing: -.04em; }
+    .summary-note { color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .section { margin-top: 25px; padding: 24px; }
+    .section-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
+    h2 { font-size: 19px; margin: 0; letter-spacing: -.02em; }
+    .section-subtitle { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .control { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; }
+    select { border: 1px solid var(--line); border-radius: 10px; padding: 9px 32px 9px 11px; background: white; color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
+    .chart-list { display: grid; gap: 13px; }
+    .chart-row { display: grid; grid-template-columns: 130px 1fr 54px; align-items: center; gap: 14px; }
+    .chart-model { color: #39465c; font-size: 13px; font-weight: 650; }
+    .track { height: 14px; border-radius: 99px; background: #f0effa; overflow: hidden; }
+    .bar { height: 100%; width: var(--value); border-radius: inherit; background: linear-gradient(90deg, #8b78ff, var(--accent)); transition: width .35s ease; }
+    .chart-row:first-child .bar { background: linear-gradient(90deg, #42c7b7, var(--teal)); }
+    .chart-value { text-align: right; font-variant-numeric: tabular-nums; color: #39465c; font-size: 13px; font-weight: 700; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 790px; }
+    th { text-align: right; padding: 11px 12px; background: #f7f8fb; color: #64748b; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; }
+    td { padding: 14px 12px; border-bottom: 1px solid #edf0f5; text-align: right; font-variant-numeric: tabular-nums; }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #fafaff; }
+    .model-name { font-weight: 720; }
+    .model-type { display: block; color: var(--muted); font-size: 11px; font-weight: 450; margin-top: 2px; }
+    .score { font-weight: 670; }
+    .best-badge { margin-left: 7px; color: #087c70; background: #dcf7f1; font-size: 10px; padding: 3px 7px; border-radius: 99px; font-weight: 750; white-space: nowrap; }
+    .figures { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .figure-card { padding: 15px; }
+    .figure-card h3 { margin: 0 0 10px; font-size: 14px; }
+    .figure-card img { display: block; width: 100%; border-radius: 10px; }
+    .figure-card p { margin: 9px 0 0; color: var(--muted); font-size: 12px; }
+    .confusion-view { max-width: 760px; margin: 0 auto; }
+    .confusion-view img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 12px; }
+    .confusion-note { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
+    .matrix-metrics { margin-top: 24px; }
+    .matrix-metrics h3 { margin: 24px 0 11px; font-size: 15px; }
+    .matrix-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .matrix-summary-card { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: #fbfbfe; }
+    .matrix-summary-card span { display: block; color: var(--muted); font-size: 11px; }
+    .matrix-summary-card strong { display: block; margin-top: 4px; font-size: 20px; font-variant-numeric: tabular-nums; }
+    .metric-table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 11px; }
+    .matrix-metrics table { width: max-content; min-width: 100%; border-collapse: collapse; font-size: 12px; }
+    .matrix-metrics th { position: sticky; top: 0; }
+    .matrix-metrics td, .matrix-metrics th { padding: 9px 10px; white-space: nowrap; }
+    .metric-downloads { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .metric-downloads a { color: var(--accent-dark); font-size: 12px; font-weight: 700; }
+    .feature-role { margin: 0 0 17px; padding: 13px 15px; border-left: 3px solid var(--accent); background: #f7f5ff; border-radius: 8px; color: #514691; font-size: 13px; }
+    .importance-chart { display: grid; gap: 10px; }
+    .importance-row { display: grid; grid-template-columns: 155px minmax(100px, 1fr) 100px; align-items: center; gap: 12px; }
+    .importance-feature { overflow: hidden; color: #39465c; font-size: 12px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+    .importance-track { position: relative; height: 15px; border-radius: 99px; background: #f0effa; }
+    .importance-track::after { position: absolute; top: -3px; bottom: -3px; left: 50%; width: 1px; background: #8792a4; content: ""; }
+    .importance-bar { position: absolute; top: 2px; height: 11px; border-radius: 99px; background: var(--teal); }
+    .importance-bar.negative { background: var(--gold); }
+    .importance-value { text-align: right; color: #39465c; font-size: 11px; font-variant-numeric: tabular-nums; }
+    .notice { padding: 14px 16px; background: #f5f3ff; border: 1px solid #e8e3ff; border-radius: 12px; color: #514691; font-size: 13px; }
+    .empty { margin-top: 25px; padding: 34px; text-align: center; }
+    .empty h2 { margin-bottom: 8px; }
+    .empty p { color: var(--muted); margin: 0 0 17px; }
+    .button { display: inline-block; border: 0; border-radius: 10px; padding: 10px 15px; background: var(--accent); color: white; text-decoration: none; font-weight: 700; }
+    footer { padding: 0 0 34px; color: #78859a; text-align: center; font-size: 12px; }
+    @media (max-width: 760px) {
+      .hero { align-items: flex-start; flex-direction: column; margin-top: 30px; }
+      .hero-stat { display: none; }
+      .summary-grid { grid-template-columns: 1fr; gap: 10px; }
+      .summary-card { padding: 16px 18px; }
+      .summary-value { font-size: 24px; }
+      .section { padding: 18px 14px; }
+      .section-head { flex-direction: column; }
+      .figures { grid-template-columns: 1fr; }
+      .matrix-summary { grid-template-columns: repeat(2, 1fr); }
+      .importance-row { grid-template-columns: 100px minmax(70px, 1fr) 80px; gap: 7px; }
+      .chart-row { grid-template-columns: 90px 1fr 45px; gap: 8px; }
+      .chart-model { font-size: 11px; }
+      .page { width: min(100% - 24px, 1180px); }
+      header { padding-top: 22px; }
+      .dataset-pill { font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="page">
+      <div class="topline">
+        <div class="brand"><span class="brand-mark">W</span> WINE LAB</div>
+        <span class="dataset-pill">UCI Wine · 178 campioni · 3 classi</span>
+      </div>
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Machine learning · report di valutazione</div>
+          <h1>Confronta i modelli.<br>Capisci cosa funziona.</h1>
+          <p>Una panoramica semplice delle prestazioni di sei metodi di classificazione sul dataset Wine, con metriche e grafici raccolti in un unico posto.</p>
+        </div>
+        <div class="hero-stat"><strong>{{ results|length }}</strong><span>modelli valutati</span></div>
+      </div>
+    </div>
+  </header>
+  <main class="page">
+    {% if results %}
+    <section class="summary-grid" aria-label="Riepilogo risultati">
+      <article class="card summary-card">
+        <div class="summary-label"><span class="dot"></span>Modello migliore · F1 macro</div>
+        <div class="summary-value">{{ best_model.model }}</div>
+        <div class="summary-note">F1 macro {{ "%.1f"|format(best_model.f1_macro * 100) }}% sul test set</div>
+      </article>
+      <article class="card summary-card">
+        <div class="summary-label"><span class="dot" style="background:var(--teal)"></span>Accuracy più alta</div>
+        {% set best_accuracy = results|sort(attribute="accuracy", reverse=true)|first %}
+        <div class="summary-value">{{ "%.1f"|format(best_accuracy.accuracy * 100) }}%</div>
+        <div class="summary-note">{{ best_accuracy.model }} · campioni classificati correttamente</div>
+      </article>
+      <article class="card summary-card">
+        <div class="summary-label"><span class="dot" style="background:var(--gold)"></span>Protocollo</div>
+        <div class="summary-value">75 / 25</div>
+        <div class="summary-note">training / test · split stratificato · seed 42</div>
+      </article>
+    </section>
+
+    <section class="card section" aria-labelledby="chart-title">
+      <div class="section-head">
+        <div>
+          <h2 id="chart-title">Confronto rapido</h2>
+          <p class="section-subtitle">Seleziona una metrica per confrontare i modelli (più alto è meglio).</p>
+        </div>
+        <label class="control" for="metric-select">Metrica
+          <select id="metric-select">
+            {% for key, label in metric_labels.items() %}
+            <option value="{{ key }}" {% if key == "f1_macro" %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+      <div id="chart" class="chart-list" role="img" aria-label="Grafico a barre delle prestazioni dei modelli"></div>
+    </section>
+
+    <section class="card section" aria-labelledby="table-title">
+      <div class="section-head">
+        <div>
+          <h2 id="table-title">Risultati dettagliati</h2>
+          <p class="section-subtitle">Metriche calcolate sui dati di test, mai usati per addestrare i modelli.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th scope="col">Modello</th><th scope="col">Accuracy</th>
+            <th scope="col">Precision<br>macro</th><th scope="col">Recall<br>macro</th>
+            <th scope="col">F1<br>macro</th><th scope="col">Precision<br>pesata</th>
+            <th scope="col">Recall<br>pesata</th><th scope="col">F1<br>pesata</th>
+          </tr></thead>
+          <tbody>
+            {% for row in results %}
+            <tr>
+              <td class="model-name">{{ row.model }}
+                {% if row.f1_macro == best_model.f1_macro %}<span class="best-badge">TOP F1</span>{% endif %}
+                <span class="model-type">
+                  {% if row.model == "PCA + SVM" %}Riduzione dimensionale + classificatore
+                  {% elif row.model == "FDA" %}Analisi discriminante lineare
+                  {% elif row.model == "RDA" %}Analisi discriminante regolarizzata
+                  {% else %}Classificatore{% endif %}
+                </span>
+              </td>
+              {% for key in metric_labels %}
+              <td class="score">{{ "%.3f"|format(row[key]) }}</td>
+              {% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    {% if charts_available %}
+    <section class="card section" aria-labelledby="visual-title">
+      <div class="section-head">
+        <div>
+          <h2 id="visual-title">Esplora le visualizzazioni</h2>
+          <p class="section-subtitle">Le proiezioni aiutano a intuire la separazione tra classi; le metriche restano il confronto quantitativo.</p>
+        </div>
+      </div>
+      <div class="figures">
+        <article class="card figure-card">
+          <h3>Feature originali, PCA e FDA</h3>
+          <a href="{{ url_for('output_file', filename='feature_projections.png') }}" target="_blank" rel="noopener">
+            <img src="{{ url_for('output_file', filename='feature_projections.png') }}" alt="Scatter plot di feature originali, PCA e FDA sui campioni di test">
+          </a>
+          <p>La PCA conserva la varianza; FDA usa le classi per trovare assi discriminanti.</p>
+        </article>
+        <article class="card figure-card">
+          <h3>Classi predette dai modelli</h3>
+          <a href="{{ url_for('output_file', filename='model_predictions.png') }}" target="_blank" rel="noopener">
+            <img src="{{ url_for('output_file', filename='model_predictions.png') }}" alt="Confronto delle classi predette dai sei modelli in una proiezione PCA comune">
+          </a>
+          <p>Le predizioni sono mostrate sulla stessa proiezione PCA per facilitarne la lettura.</p>
+        </article>
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="card section" aria-labelledby="confusion-title">
+      <div class="section-head">
+        <div>
+          <h2 id="confusion-title">Matrici di confusione</h2>
+          <p class="section-subtitle">Confronta le classi reali con quelle predette per ogni modello.</p>
+        </div>
+        {% if confusion_data %}
+        <label class="control" for="confusion-select">Modello
+          <select id="confusion-select">
+            {% for item in confusion_data %}
+            <option value="{{ loop.index0 }}">{{ item.model }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        {% endif %}
+      </div>
+      {% if confusion_data %}
+      <div class="confusion-view">
+        <img
+          id="confusion-image"
+          src="{{ confusion_data[0].url }}"
+          alt="Matrice di confusione per {{ confusion_data[0].model }}"
+        >
+        <p class="confusion-note">Le righe indicano la classe reale e le colonne quella predetta. I valori sulla diagonale sono classificazioni corrette; gli altri sono errori.</p>
+      </div>
+      <div class="matrix-metrics">
+        <div id="matrix-summary" class="matrix-summary" aria-label="Metriche complessive del modello"></div>
+        <h3>Medie per classe</h3>
+        <div id="matrix-averages" class="metric-table-scroll"></div>
+        <h3>Metriche one-vs-rest per classe</h3>
+        <div id="matrix-classes" class="metric-table-scroll"></div>
+        <p class="confusion-note">TP: veri positivi; FP: falsi positivi; FN: falsi negativi; TN: veri negativi. N/D indica un coefficiente non definito perché il relativo denominatore è zero. I tassi sono espressi in percentuale; MCC, kappa, Youden J e markedness sono tra -1 e 1.</p>
+        {% if confusion_metrics_available %}
+        <div class="metric-downloads">
+          <a href="{{ url_for('output_file', filename=confusion_summary_csv) }}" download>Scarica riepilogo delle metriche (CSV)</a>
+          <a href="{{ url_for('output_file', filename=confusion_class_csv) }}" download>Scarica metriche per classe (CSV)</a>
+        </div>
+        {% endif %}
+      </div>
+      {% else %}
+      <p class="notice">Le matrici e le metriche associate non sono ancora disponibili. Riesegui <code>python wine_analysis.py</code> per generarle per ogni algoritmo.</p>
+      {% endif %}
+    </section>
+
+    <section class="card section" aria-labelledby="feature-title">
+      <div class="section-head">
+        <div>
+          <h2 id="feature-title">Ruolo e importanza delle feature</h2>
+          <p class="section-subtitle">Valuta quanto ogni modello dipende da ciascuna feature nella predizione.</p>
+        </div>
+        {% if feature_data %}
+        <label class="control" for="feature-model-select">Algoritmo
+          <select id="feature-model-select">
+            {% for item in feature_data %}
+            <option value="{{ loop.index0 }}">{{ item.model }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        {% endif %}
+      </div>
+      {% if feature_data %}
+      <p id="feature-role" class="feature-role"></p>
+      <div id="importance-chart" class="importance-chart" role="img" aria-label="Importanza delle feature stimata tramite permutation importance"></div>
+      <p class="confusion-note">La permutation importance misura la diminuzione media dell'F1 macro sul test set quando i valori di una feature vengono permutati ({{ feature_repeats }} ripetizioni). Barre positive indicano dipendenza utile; valori negativi indicano che la permutazione ha migliorato il punteggio e vanno interpretati con cautela. La deviazione standard misura la variabilita tra permutazioni.</p>
+      <div class="table-wrap" style="margin-top:16px">
+        <table>
+          <thead><tr>
+            <th scope="col">Posizione</th>
+            <th scope="col">Feature</th>
+            <th scope="col">Calo medio F1 macro</th>
+            <th scope="col">Deviazione standard</th>
+          </tr></thead>
+          <tbody id="feature-importance-rows"></tbody>
+        </table>
+      </div>
+      {% if feature_importance_available %}
+      <div class="metric-downloads">
+        <a href="{{ url_for('output_file', filename=feature_importance_csv) }}" download>Scarica importanza delle feature (CSV)</a>
+      </div>
+      {% endif %}
+      {% else %}
+      <p class="notice">L'analisi delle feature non e ancora disponibile. Riesegui <code>python wine_analysis.py</code> per calcolare l'importanza per ogni algoritmo.</p>
+      {% endif %}
+    </section>
+
+    <p class="notice">Nota: il dataset è piccolo e il risultato deriva da un singolo split stratificato. Un punteggio perfetto sul test set non garantisce prestazioni equivalenti su dati nuovi.</p>
+    {% else %}
+    <section class="card empty">
+      <h2>Non ci sono ancora risultati</h2>
+      <p>Genera prima il report di valutazione; poi ricarica questa pagina.</p>
+      <code>python wine_analysis.py</code>
+    </section>
+    {% endif %}
+  </main>
+  <footer class="page">Wine Lab · I risultati sono riferiti allo split di test documentato nel README.</footer>
+  <script>
+    const metricData = {{ metric_data|tojson }};
+    const confusionData = {{ confusion_data|tojson }};
+    const featureData = {{ feature_data|tojson }};
+    const select = document.getElementById("metric-select");
+    const chart = document.getElementById("chart");
+
+    function renderChart(metricKey) {
+      const metric = metricData.find((item) => item.key === metricKey);
+      if (!metric || !chart) return;
+      const sorted = [...metric.values].sort((a, b) => b.value - a.value);
+      chart.replaceChildren(...sorted.map((item) => {
+        const row = document.createElement("div");
+        row.className = "chart-row";
+        const name = document.createElement("div");
+        name.className = "chart-model";
+        name.textContent = item.model;
+        const track = document.createElement("div");
+        track.className = "track";
+        track.setAttribute("aria-label", `${item.model}: ${(item.value * 100).toFixed(1)}%`);
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        bar.style.setProperty("--value", `${Math.max(0, Math.min(100, item.value * 100))}%`);
+        track.append(bar);
+        const value = document.createElement("div");
+        value.className = "chart-value";
+        value.textContent = `${(item.value * 100).toFixed(1)}%`;
+        row.append(name, track, value);
+        return row;
+      }));
+    }
+
+    if (select) {
+      select.addEventListener("change", () => renderChart(select.value));
+      renderChart(select.value);
+    }
+
+    const confusionSelect = document.getElementById("confusion-select");
+    const confusionImage = document.getElementById("confusion-image");
+    if (confusionSelect && confusionImage) {
+      const percentMetrics = new Set([
+        "accuracy", "error_rate", "balanced_accuracy", "prevalence",
+        "precision", "recall", "sensitivity", "specificity", "f1", "f0_5",
+        "f2", "jaccard", "npv", "fpr", "fnr", "fdr", "for",
+        "one_vs_rest_accuracy", "g_mean"
+      ]);
+      const summaryFields = [
+        ["accuracy", "Accuracy"],
+        ["balanced_accuracy", "Balanced accuracy"],
+        ["mcc_multiclass", "MCC multiclasse"],
+        ["cohen_kappa", "Cohen's kappa"]
+      ];
+      const averageFields = [
+        ["precision", "Precision"],
+        ["recall", "Recall"],
+        ["specificity", "Specificità"],
+        ["f1", "F1"],
+        ["f0_5", "F0.5"],
+        ["f2", "F2"],
+        ["jaccard", "Jaccard"],
+        ["npv", "NPV"],
+        ["fpr", "FPR"],
+        ["fnr", "FNR"],
+        ["fdr", "FDR"],
+        ["for", "FOR"],
+        ["one_vs_rest_accuracy", "Accuracy OvR"],
+        ["balanced_accuracy", "Balanced accuracy"],
+        ["g_mean", "G-mean"],
+        ["youden_j", "Youden J"],
+        ["markedness", "Markedness"],
+        ["mcc", "MCC OvR"]
+      ];
+      const classFields = [
+        ["class", "Classe"],
+        ["support", "Supporto"],
+        ["predicted_support", "Predetti"],
+        ["tp", "TP"],
+        ["fp", "FP"],
+        ["fn", "FN"],
+        ["tn", "TN"],
+        ["prevalence", "Prevalenza"],
+        ...averageFields.filter(([key]) => key !== "mcc").slice(0, 17),
+        ["mcc", "MCC OvR"]
+      ];
+
+      function formatMetric(value, key) {
+        if (value === null || value === undefined || !Number.isFinite(value)) return "N/D";
+        if (percentMetrics.has(key)) return `${(value * 100).toFixed(1)}%`;
+        if (Number.isInteger(value) && ["support", "predicted_support", "tp", "fp", "fn", "tn"].includes(key)) {
+          return value.toLocaleString("it-IT");
+        }
+        return value.toFixed(3);
+      }
+
+      function createMetricTable(columns, rows, rowLabelKey) {
+        const table = document.createElement("table");
+        const head = document.createElement("thead");
+        const headerRow = document.createElement("tr");
+        for (const [key, label] of columns) {
+          const cell = document.createElement("th");
+          cell.scope = "col";
+          cell.textContent = label;
+          headerRow.append(cell);
+        }
+        head.append(headerRow);
+        table.append(head);
+        const body = document.createElement("tbody");
+        for (const row of rows) {
+          const tableRow = document.createElement("tr");
+          for (const [key] of columns) {
+            const cell = document.createElement("td");
+            cell.textContent = key === rowLabelKey
+              ? row[key]
+              : formatMetric(row[key], key);
+            tableRow.append(cell);
+          }
+          body.append(tableRow);
+        }
+        table.append(body);
+        return table;
+      }
+
+      function renderConfusionMetrics(selected) {
+        const summary = document.getElementById("matrix-summary");
+        const averages = document.getElementById("matrix-averages");
+        const classes = document.getElementById("matrix-classes");
+        summary.replaceChildren(...summaryFields.map(([key, label]) => {
+          const card = document.createElement("div");
+          card.className = "matrix-summary-card";
+          const title = document.createElement("span");
+          title.textContent = label;
+          const value = document.createElement("strong");
+          value.textContent = formatMetric(selected.summary[key], key);
+          card.append(title, value);
+          return card;
+        }));
+        const averageRows = ["macro", "weighted", "micro"].map((average) => ({
+          average: { macro: "Macro", weighted: "Pesata", micro: "Micro" }[average],
+          ...selected.averages[average]
+        }));
+        averages.replaceChildren(createMetricTable(
+          [["average", "Media"], ...averageFields],
+          averageRows,
+          "average"
+        ));
+        classes.replaceChildren(createMetricTable(
+          classFields,
+          selected.classes,
+          "class"
+        ));
+      }
+
+      function selectConfusionModel() {
+        const selected = confusionData[Number(confusionSelect.value)];
+        if (!selected) return;
+        confusionImage.src = selected.url;
+        confusionImage.alt = `Matrice di confusione per ${selected.model}`;
+        renderConfusionMetrics(selected);
+      }
+
+      confusionSelect.addEventListener("change", selectConfusionModel);
+      selectConfusionModel();
+    }
+
+    const featureModelSelect = document.getElementById("feature-model-select");
+    const importanceChart = document.getElementById("importance-chart");
+    const featureRows = document.getElementById("feature-importance-rows");
+    if (featureModelSelect && importanceChart && featureRows) {
+      function renderFeatureImportance() {
+        const selected = featureData[Number(featureModelSelect.value)];
+        if (!selected) return;
+        const role = document.getElementById("feature-role");
+        role.textContent = `${selected.role} F1 macro di riferimento: ${selected.baseline_f1_macro.toFixed(3)}.`;
+        const sortedFeatures = [...selected.features].sort(
+          (left, right) => left.rank - right.rank
+        );
+        const maxAbsImportance = Math.max(
+          ...sortedFeatures.map((item) => Math.abs(item.mean_f1_drop)),
+          0.000001
+        );
+        importanceChart.replaceChildren(...sortedFeatures.map((item) => {
+          const row = document.createElement("div");
+          row.className = "importance-row";
+          const label = document.createElement("div");
+          label.className = "importance-feature";
+          label.textContent = item.feature;
+          const track = document.createElement("div");
+          track.className = "importance-track";
+          track.setAttribute(
+            "aria-label",
+            `${item.feature}: ${item.mean_f1_drop.toFixed(4)} F1 macro`
+          );
+          const bar = document.createElement("div");
+          bar.className = "importance-bar";
+          const width = Math.abs(item.mean_f1_drop) / maxAbsImportance * 50;
+          bar.style.width = `${width}%`;
+          if (item.mean_f1_drop >= 0) {
+            bar.style.left = "50%";
+          } else {
+            bar.classList.add("negative");
+            bar.style.right = "50%";
+          }
+          track.append(bar);
+          const value = document.createElement("div");
+          value.className = "importance-value";
+          value.textContent = `${item.mean_f1_drop.toFixed(4)} ± ${item.std_f1_drop.toFixed(4)}`;
+          row.append(label, track, value);
+          return row;
+        }));
+        featureRows.replaceChildren(...sortedFeatures.map((item) => {
+          const row = document.createElement("tr");
+          for (const value of [
+            item.rank,
+            item.feature,
+            item.mean_f1_drop.toFixed(4),
+            item.std_f1_drop.toFixed(4)
+          ]) {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.append(cell);
+          }
+          return row;
+        }));
+      }
+
+      featureModelSelect.addEventListener("change", renderFeatureImportance);
+      renderFeatureImportance();
+    }
+  </script>
+</body>
+</html>

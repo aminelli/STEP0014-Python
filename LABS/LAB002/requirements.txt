@@ -1,0 +1,10 @@
+numpy>=1.26
+scikit-learn>=1.5
+matplotlib>=3.9
+joblib>=1.4
+onnx>=1.16
+onnxoptimizer>=0.3.13
+onnxruntime>=1.20
+skl2onnx>=1.18
+Flask>=3.0
+pytest>=8.0

@@ -1,0 +1,79 @@
+model,model_role,baseline_f1_macro,feature,rank,mean_f1_drop,std_f1_drop,scoring,n_repeats
+SVM,Margine non lineare RBF: ogni feature influenza la posizione del campione rispetto ai confini decisionali.,0.9764982373678026,flavanoids,1,0.05390151759973915,0.029486390267263195,f1_macro,30
+SVM,Margine non lineare RBF: ogni feature influenza la posizione del campione rispetto ai confini decisionali.,0.9764982373678026,proline,2,0.04434648843738861,0.027799867388746076,f1_macro,30
+SVM,Margine non lineare RBF: ogni feature influenza la posizione del campione rispetto ai confini decisionali.,0.9764982373678026,od280/od315_of_diluted_wines,3,0.03297962470849716,0.019841153773481723,f1_macro,30
+SVM,Margine non lineare RBF: ogni feature influenza la posizione del campione rispetto ai confini decisionali.,0.9764982373678026,alcohol,4,0.031587033261993705,0.023098436269984948,f1_macro,30
+SVM,Margine non lineare RBF: ogni feature influenza la posizione del campione rispetto ai confini decisionali.,0.9764982373678026,hue,5,0.026377002166475896,0.02057019227940579,f1_macro,30
+SVM,Margine non lineare RBF: ogni feature influenza la posizione del campione rispetto ai confini decisionali.,0.9764982373678026,ash,6,0.021519716790502467,0.011989208463257387,f1_macro,30
+SVM,Margine non lineare RBF: ogni feature influenza la posizione del campione rispetto ai confini decisionali.,0.9764982373678026,color_intensity,7,0.01205990559326586,0.02214243762140268,f1_macro,30
+SVM,Margine non lineare RBF: ogni feature influenza la posizione del campione rispetto ai confini decisionali.,0.9764982373678026,proanthocyanins,8,0.010585157038246307,0.01370408753776715,f1_macro,30
+SVM,Margine non lineare RBF: ogni feature influenza la posizione del campione rispetto ai confini decisionali.,0.9764982373678026,alcalinity_of_ash,9,0.006562231601027968,0.01962449848131628,f1_macro,30
+SVM,Margine non lineare RBF: ogni feature influenza la posizione del campione rispetto ai confini decisionali.,0.9764982373678026,total_phenols,10,0.0064920339519882,0.0107658203724965,f1_macro,30
+SVM,Margine non lineare RBF: ogni feature influenza la posizione del campione rispetto ai confini decisionali.,0.9764982373678026,nonflavanoid_phenols,11,0.0033381839189461546,0.007464406164160251,f1_macro,30
+SVM,Margine non lineare RBF: ogni feature influenza la posizione del campione rispetto ai confini decisionali.,0.9764982373678026,magnesium,12,0.0,0.0,f1_macro,30
+SVM,Margine non lineare RBF: ogni feature influenza la posizione del campione rispetto ai confini decisionali.,0.9764982373678026,malic_acid,13,-0.0022976517583687497,0.019673061178738297,f1_macro,30
+Naive Bayes,"Probabilita di classe da distribuzioni gaussiane per feature, assumendo indipendenza condizionale.",0.9797235023041475,flavanoids,1,0.1146072605304705,0.04842784671509936,f1_macro,30
+Naive Bayes,"Probabilita di classe da distribuzioni gaussiane per feature, assumendo indipendenza condizionale.",0.9797235023041475,od280/od315_of_diluted_wines,2,0.060220806598473314,0.03302744542442934,f1_macro,30
+Naive Bayes,"Probabilita di classe da distribuzioni gaussiane per feature, assumendo indipendenza condizionale.",0.9797235023041475,color_intensity,3,0.04870529053029218,0.03481115141407929,f1_macro,30
+Naive Bayes,"Probabilita di classe da distribuzioni gaussiane per feature, assumendo indipendenza condizionale.",0.9797235023041475,proline,4,0.04853858781419666,0.02823790974747342,f1_macro,30
+Naive Bayes,"Probabilita di classe da distribuzioni gaussiane per feature, assumendo indipendenza condizionale.",0.9797235023041475,alcohol,5,0.027802323435054524,0.023537683414084964,f1_macro,30
+Naive Bayes,"Probabilita di classe da distribuzioni gaussiane per feature, assumendo indipendenza condizionale.",0.9797235023041475,hue,6,0.02687602977144373,0.02870464385424005,f1_macro,30
+Naive Bayes,"Probabilita di classe da distribuzioni gaussiane per feature, assumendo indipendenza condizionale.",0.9797235023041475,ash,7,0.010147525676937415,0.011604139563733181,f1_macro,30
+Naive Bayes,"Probabilita di classe da distribuzioni gaussiane per feature, assumendo indipendenza condizionale.",0.9797235023041475,magnesium,8,0.0,0.0,f1_macro,30
+Naive Bayes,"Probabilita di classe da distribuzioni gaussiane per feature, assumendo indipendenza condizionale.",0.9797235023041475,malic_acid,9,-0.004049041360869306,0.00966936343442305,f1_macro,30
+Naive Bayes,"Probabilita di classe da distribuzioni gaussiane per feature, assumendo indipendenza condizionale.",0.9797235023041475,total_phenols,10,-0.005079005798162313,0.013996905756757962,f1_macro,30
+Naive Bayes,"Probabilita di classe da distribuzioni gaussiane per feature, assumendo indipendenza condizionale.",0.9797235023041475,nonflavanoid_phenols,11,-0.0059956979569414145,0.015080214415719127,f1_macro,30
+Naive Bayes,"Probabilita di classe da distribuzioni gaussiane per feature, assumendo indipendenza condizionale.",0.9797235023041475,proanthocyanins,12,-0.011274997698560085,0.010322072748099367,f1_macro,30
+Naive Bayes,"Probabilita di classe da distribuzioni gaussiane per feature, assumendo indipendenza condizionale.",0.9797235023041475,alcalinity_of_ash,13,-0.013488730533595162,0.010945969581173491,f1_macro,30
+QDA,Distribuzione gaussiana per classe con media e covarianza specifiche; il confine puo essere quadratico.,1.0,flavanoids,1,0.15615686858151737,0.05081186563325156,f1_macro,30
+QDA,Distribuzione gaussiana per classe con media e covarianza specifiche; il confine puo essere quadratico.,1.0,proline,2,0.08108137303917602,0.03037764006309211,f1_macro,30
+QDA,Distribuzione gaussiana per classe con media e covarianza specifiche; il confine puo essere quadratico.,1.0,od280/od315_of_diluted_wines,3,0.0553112257766862,0.02916411244060209,f1_macro,30
+QDA,Distribuzione gaussiana per classe con media e covarianza specifiche; il confine puo essere quadratico.,1.0,hue,4,0.05042107888000732,0.02423271812454779,f1_macro,30
+QDA,Distribuzione gaussiana per classe con media e covarianza specifiche; il confine puo essere quadratico.,1.0,nonflavanoid_phenols,5,0.028650585724145694,0.015861208170355277,f1_macro,30
+QDA,Distribuzione gaussiana per classe con media e covarianza specifiche; il confine puo essere quadratico.,1.0,ash,6,0.019226027980540586,0.01864904321722629,f1_macro,30
+QDA,Distribuzione gaussiana per classe con media e covarianza specifiche; il confine puo essere quadratico.,1.0,alcalinity_of_ash,7,0.01837627501045947,0.019305259167380396,f1_macro,30
+QDA,Distribuzione gaussiana per classe con media e covarianza specifiche; il confine puo essere quadratico.,1.0,total_phenols,8,0.015988212626735443,0.015374637067121258,f1_macro,30
+QDA,Distribuzione gaussiana per classe con media e covarianza specifiche; il confine puo essere quadratico.,1.0,color_intensity,9,0.015306156179131437,0.018119447792367554,f1_macro,30
+QDA,Distribuzione gaussiana per classe con media e covarianza specifiche; il confine puo essere quadratico.,1.0,proanthocyanins,10,0.01256238556009722,0.013276016978947881,f1_macro,30
+QDA,Distribuzione gaussiana per classe con media e covarianza specifiche; il confine puo essere quadratico.,1.0,alcohol,11,0.006154981748331082,0.010812072202822102,f1_macro,30
+QDA,Distribuzione gaussiana per classe con media e covarianza specifiche; il confine puo essere quadratico.,1.0,malic_acid,12,0.0,0.0,f1_macro,30
+QDA,Distribuzione gaussiana per classe con media e covarianza specifiche; il confine puo essere quadratico.,1.0,magnesium,13,0.0,0.0,f1_macro,30
+FDA,Direzioni lineari che massimizzano la separazione tra classi rispetto alla variabilita interna.,0.95623603968625,flavanoids,1,0.24065561284209552,0.062185859085514134,f1_macro,30
+FDA,Direzioni lineari che massimizzano la separazione tra classi rispetto alla variabilita interna.,0.95623603968625,proline,2,0.09586879866021598,0.038483130408762806,f1_macro,30
+FDA,Direzioni lineari che massimizzano la separazione tra classi rispetto alla variabilita interna.,0.95623603968625,color_intensity,3,0.027704735536790034,0.02490853682055557,f1_macro,30
+FDA,Direzioni lineari che massimizzano la separazione tra classi rispetto alla variabilita interna.,0.95623603968625,alcalinity_of_ash,4,0.014368567758655115,0.015654244338113635,f1_macro,30
+FDA,Direzioni lineari che massimizzano la separazione tra classi rispetto alla variabilita interna.,0.95623603968625,od280/od315_of_diluted_wines,5,0.013942567985944183,0.020843639751608606,f1_macro,30
+FDA,Direzioni lineari che massimizzano la separazione tra classi rispetto alla variabilita interna.,0.95623603968625,alcohol,6,0.006493091819797462,0.02101008998751599,f1_macro,30
+FDA,Direzioni lineari che massimizzano la separazione tra classi rispetto alla variabilita interna.,0.95623603968625,proanthocyanins,7,0.0,0.0,f1_macro,30
+FDA,Direzioni lineari che massimizzano la separazione tra classi rispetto alla variabilita interna.,0.95623603968625,nonflavanoid_phenols,8,-0.0007829154205965823,0.004216128569959624,f1_macro,30
+FDA,Direzioni lineari che massimizzano la separazione tra classi rispetto alla variabilita interna.,0.95623603968625,ash,9,-0.0023854935963779967,0.022920898300775004,f1_macro,30
+FDA,Direzioni lineari che massimizzano la separazione tra classi rispetto alla variabilita interna.,0.95623603968625,hue,10,-0.007046238785369241,0.010763307532896083,f1_macro,30
+FDA,Direzioni lineari che massimizzano la separazione tra classi rispetto alla variabilita interna.,0.95623603968625,total_phenols,11,-0.009543751337738438,0.014249181397230222,f1_macro,30
+FDA,Direzioni lineari che massimizzano la separazione tra classi rispetto alla variabilita interna.,0.95623603968625,malic_acid,12,-0.012877928528431856,0.012885153393546416,f1_macro,30
+FDA,Direzioni lineari che massimizzano la separazione tra classi rispetto alla variabilita interna.,0.95623603968625,magnesium,13,-0.018007054673721393,0.009934083021853385,f1_macro,30
+RDA,Separazione quadratica con covarianze specifiche di classe regolarizzate verso covarianza pooled e sferica.,1.0,flavanoids,1,0.20353518281414332,0.04720393097760357,f1_macro,30
+RDA,Separazione quadratica con covarianze specifiche di classe regolarizzate verso covarianza pooled e sferica.,1.0,proline,2,0.09456764882563726,0.03245897278324473,f1_macro,30
+RDA,Separazione quadratica con covarianze specifiche di classe regolarizzate verso covarianza pooled e sferica.,1.0,od280/od315_of_diluted_wines,3,0.04250190360345805,0.025841148297976985,f1_macro,30
+RDA,Separazione quadratica con covarianze specifiche di classe regolarizzate verso covarianza pooled e sferica.,1.0,hue,4,0.032576359807481095,0.018183948381227062,f1_macro,30
+RDA,Separazione quadratica con covarianze specifiche di classe regolarizzate verso covarianza pooled e sferica.,1.0,color_intensity,5,0.02356685191041539,0.018085374324626504,f1_macro,30
+RDA,Separazione quadratica con covarianze specifiche di classe regolarizzate verso covarianza pooled e sferica.,1.0,ash,6,0.02346076591478238,0.018497385391176152,f1_macro,30
+RDA,Separazione quadratica con covarianze specifiche di classe regolarizzate verso covarianza pooled e sferica.,1.0,nonflavanoid_phenols,7,0.020534980315251455,0.013830254220325877,f1_macro,30
+RDA,Separazione quadratica con covarianze specifiche di classe regolarizzate verso covarianza pooled e sferica.,1.0,alcalinity_of_ash,8,0.018343936882186284,0.018456576450683663,f1_macro,30
+RDA,Separazione quadratica con covarianze specifiche di classe regolarizzate verso covarianza pooled e sferica.,1.0,alcohol,9,0.01761983049163735,0.01460236613138456,f1_macro,30
+RDA,Separazione quadratica con covarianze specifiche di classe regolarizzate verso covarianza pooled e sferica.,1.0,total_phenols,10,0.01096748922835878,0.011724739167329218,f1_macro,30
+RDA,Separazione quadratica con covarianze specifiche di classe regolarizzate verso covarianza pooled e sferica.,1.0,proanthocyanins,11,0.0062671367019193035,0.010392870475065872,f1_macro,30
+RDA,Separazione quadratica con covarianze specifiche di classe regolarizzate verso covarianza pooled e sferica.,1.0,malic_acid,12,0.00152380952380952,0.005701573160798371,f1_macro,30
+RDA,Separazione quadratica con covarianze specifiche di classe regolarizzate verso covarianza pooled e sferica.,1.0,magnesium,13,0.0,0.0,f1_macro,30
+PCA + SVM,Le feature originali sono proiettate su due componenti PCA prima della SVM; l'importanza misura l'effetto indiretto tramite la proiezione.,0.9592592592592593,od280/od315_of_diluted_wines,1,0.04487139749953163,0.01832268362520657,f1_macro,30
+PCA + SVM,Le feature originali sono proiettate su due componenti PCA prima della SVM; l'importanza misura l'effetto indiretto tramite la proiezione.,0.9592592592592593,alcohol,2,0.03680075389391583,0.02587617425627128,f1_macro,30
+PCA + SVM,Le feature originali sono proiettate su due componenti PCA prima della SVM; l'importanza misura l'effetto indiretto tramite la proiezione.,0.9592592592592593,hue,3,0.0343224995547773,0.024418432290950153,f1_macro,30
+PCA + SVM,Le feature originali sono proiettate su due componenti PCA prima della SVM; l'importanza misura l'effetto indiretto tramite la proiezione.,0.9592592592592593,proline,4,0.03331358433368935,0.021978750416613027,f1_macro,30
+PCA + SVM,Le feature originali sono proiettate su due componenti PCA prima della SVM; l'importanza misura l'effetto indiretto tramite la proiezione.,0.9592592592592593,color_intensity,5,0.0327580825721471,0.024218674530145673,f1_macro,30
+PCA + SVM,Le feature originali sono proiettate su due componenti PCA prima della SVM; l'importanza misura l'effetto indiretto tramite la proiezione.,0.9592592592592593,flavanoids,6,0.028383362304254093,0.021114962111814208,f1_macro,30
+PCA + SVM,Le feature originali sono proiettate su due componenti PCA prima della SVM; l'importanza misura l'effetto indiretto tramite la proiezione.,0.9592592592592593,total_phenols,7,0.02568462656606928,0.019552200258379376,f1_macro,30
+PCA + SVM,Le feature originali sono proiettate su due componenti PCA prima della SVM; l'importanza misura l'effetto indiretto tramite la proiezione.,0.9592592592592593,proanthocyanins,8,0.023214531073097462,0.016900627889731575,f1_macro,30
+PCA + SVM,Le feature originali sono proiettate su due componenti PCA prima della SVM; l'importanza misura l'effetto indiretto tramite la proiezione.,0.9592592592592593,nonflavanoid_phenols,9,0.021318165986095046,0.011483370218347357,f1_macro,30
+PCA + SVM,Le feature originali sono proiettate su due componenti PCA prima della SVM; l'importanza misura l'effetto indiretto tramite la proiezione.,0.9592592592592593,magnesium,10,0.02023305713396883,0.015312231647807388,f1_macro,30
+PCA + SVM,Le feature originali sono proiettate su due componenti PCA prima della SVM; l'importanza misura l'effetto indiretto tramite la proiezione.,0.9592592592592593,malic_acid,11,0.012227656295845876,0.019702790997433637,f1_macro,30
+PCA + SVM,Le feature originali sono proiettate su due componenti PCA prima della SVM; l'importanza misura l'effetto indiretto tramite la proiezione.,0.9592592592592593,alcalinity_of_ash,12,0.009051690371030641,0.011098489524879747,f1_macro,30
+PCA + SVM,Le feature originali sono proiettate su due componenti PCA prima della SVM; l'importanza misura l'effetto indiretto tramite la proiezione.,0.9592592592592593,ash,13,-0.0013253942115081575,0.027440375541780106,f1_macro,30
